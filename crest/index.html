@@ -1,0 +1,2356 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crest Shopify Agency | Launch Your Store Without Technical Stress</title>
+    <meta name="description" content="Professional Shopify store setup for entrepreneurs. We build your ecommerce store so you can focus on selling. Free consultation available.">
+    
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', 'YOUR_PIXEL_ID_HERE');
+    fbq('track', 'PageView');
+    fbq('track', 'ViewContent', {
+        content_name: 'Shopify Agency Landing Page',
+        content_category: 'Ecommerce Services',
+        content_ids: ['crest-shopify-agency'],
+        content_type: 'service_page'
+    });
+
+    // Enhanced scroll tracking
+    let scrollDepths = [25, 50, 75, 90];
+    let trackedDepths = [];
+
+    window.addEventListener('scroll', function() {
+        let scrollPercent = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+        scrollDepths.forEach(function(depth) {
+            if (scrollPercent >= depth && !trackedDepths.includes(depth)) {
+                trackedDepths.push(depth);
+                fbq('trackCustom', 'ScrollDepth', {
+                    depth: depth + '%',
+                    page: 'Landing Page'
+                });
+            }
+        });
+    });
+
+    // Section view tracking
+    const sections = ['problem', 'solution', 'videos', 'gallery', 'services', 'portfolio', 'pricing', 'contact'];
+    const viewedSections = [];
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting && !viewedSections.includes(entry.target.id)) {
+                viewedSections.push(entry.target.id);
+                fbq('trackCustom', 'SectionView', {
+                    section: entry.target.id,
+                    page: 'Landing Page'
+                });
+            }
+        });
+    }, { threshold: 0.5 });
+
+    sections.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) sectionObserver.observe(el);
+    });
+
+    // Time on page tracking
+    let timeIntervals = [30, 60, 120, 300];
+    let trackedTimes = [];
+
+    timeIntervals.forEach(function(seconds) {
+        setTimeout(function() {
+            if (!trackedTimes.includes(seconds)) {
+                trackedTimes.push(seconds);
+                fbq('trackCustom', 'TimeOnPage', {
+                    duration: seconds + 's',
+                    page: 'Landing Page'
+                });
+            }
+        }, seconds * 1000);
+    });
+    </script>
+    <noscript>
+    <img height="1" width="1" style="display:none" 
+    src="https://www.facebook.com/tr?id=YOUR_PIXEL_ID_HERE&ev=PageView&noscript=1"/>
+    </noscript>
+
+    <!-- Tawk.to Integration -->
+    <script type="text/javascript">
+    var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+    
+    // Pre-fill visitor info when available
+    Tawk_API.onPrechatSubmit = function(data){
+        // Track chat initiation in Facebook Pixel
+        fbq('track', 'Contact');
+    };
+    
+    (function(){
+    var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+    s1.async=true;
+    s1.src='https://embed.tawk.to/69d51257d736921c386e0366/1jlk4v9oo';
+    s1.charset='UTF-8';
+    s1.setAttribute('crossorigin','*');
+    s0.parentNode.insertBefore(s1,s0);
+    })();
+    </script>
+    <!--End of Tawk.to Script-->
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        crest: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            300: '#5eead4',
+                            400: '#2dd4bf',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'gradient-x': 'gradient-x 15s ease infinite',
+                    },
+                    keyframes: {
+                        'float': {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        'gradient-x': {
+                            '0%, 100%': { 'background-position': '0% 50%' },
+                            '50%': { 'background-position': '100% 50%' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- GSAP for Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f172a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        .font-display {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .glass-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 8px 32px 0 rgba(0,0,0,0.37);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #5eead4 0%, #a78bfa 50%, #f472b6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            background-size: 200% 200%;
+            animation: gradient-x 15s ease infinite;
+        }
+        
+        .magnetic-btn {
+            transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        
+        .tilt-card {
+            transform-style: preserve-3d;
+            transform: perspective(1000px);
+            transition: transform 0.5s ease;
+        }
+        
+        .video-container {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.95);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 60px rgba(20, 184, 166, 0.4);
+            z-index: 10;
+        }
+        
+        .play-button:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+            box-shadow: 0 0 80px rgba(20, 184, 166, 0.6);
+        }
+        
+        .play-button::before {
+            content: '';
+            position: absolute;
+            inset: -10px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.3);
+            animation: pulse-ring 2s ease-out infinite;
+        }
+        
+        @keyframes pulse-ring {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+        
+        .floating-shape {
+            position: absolute;
+            filter: blur(80px);
+            opacity: 0.3;
+            animation: morph 8s ease-in-out infinite;
+        }
+        
+        @keyframes morph {
+            0%, 100% { border-radius: 60% 40% 30% 70%/60% 30% 70% 40%; }
+            50% { border-radius: 30% 60% 70% 40%/50% 60% 30% 60%; }
+        }
+        
+        .notification-toast {
+            position: fixed;
+            bottom: 100px;
+            left: 30px;
+            z-index: 50;
+            transform: translateX(-150%);
+            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        
+        .notification-toast.show {
+            transform: translateX(0);
+        }
+        
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #14b8a6, #a78bfa);
+            z-index: 100;
+            width: 0%;
+        }
+        
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 50;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        /* Tawk.to Custom Styling Override */
+        .tawk-button {
+            box-shadow: 0 8px 32px rgba(20, 184, 166, 0.3) !important;
+        }
+        
+        .input-focus:focus {
+            box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.2);
+            border-color: #14b8a6;
+        }
+        
+        .package-highlight {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .package-highlight::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .package-highlight:hover::before {
+            left: 100%;
+        }
+        
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Video Gallery Styles */
+        .video-thumbnail {
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .video-thumbnail:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(20, 184, 166, 0.2);
+        }
+        
+        .video-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .video-thumbnail:hover img {
+            transform: scale(1.1);
+        }
+        
+        .video-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.9), transparent);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .video-thumbnail:hover .video-overlay {
+            opacity: 1;
+        }
+        
+        .play-icon-small {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.95);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .video-thumbnail:hover .play-icon-small {
+            transform: translate(-50%, -50%) scale(1.1);
+            background: #14b8a6;
+        }
+        
+        .video-thumbnail:hover .play-icon-small svg {
+            color: white;
+        }
+
+        /* Picture Gallery Styles */
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.03);
+            z-index: 10;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.15);
+        }
+        
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.95), transparent);
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+        }
+        
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+
+        /* Lightbox Styles */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.98);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+        
+        .lightbox-content {
+            max-width: 90vw;
+            max-height: 90vh;
+            position: relative;
+        }
+        
+        .lightbox img, .lightbox video {
+            max-width: 100%;
+            max-height: 90vh;
+            border-radius: 16px;
+        }
+        
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .lightbox-close:hover {
+            background: rgba(255,255,255,0.2);
+            transform: rotate(90deg);
+        }
+        
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .lightbox-nav:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .lightbox-prev { left: 20px; }
+        .lightbox-next { right: 20px; }
+
+        /* Masonry Grid */
+        .masonry-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-auto-rows: 250px;
+            gap: 20px;
+        }
+        
+        .gallery-item.tall {
+            grid-row: span 2;
+        }
+        
+        .gallery-item.wide {
+            grid-column: span 2;
+        }
+
+        @media (max-width: 768px) {
+            .masonry-grid {
+                grid-template-columns: 1fr;
+            }
+            .gallery-item.wide {
+                grid-column: span 1;
+            }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body class="antialiased selection:bg-crest-500 selection:text-white">
+
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-500" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="glass-panel rounded-2xl px-6 py-3 flex justify-between items-center">
+                <div class="flex items-center space-x-3 magnetic-btn">
+                    <div>
+                        
+                    </div>
+                    <div class="w-10 h-10 bg-gradient-to-br from-crest-400 to-purple-500 rounded-xl flex items-center justify-center shadow-lg shadow-crest-500/20">
+                        <img height="50em" width="50em" src="./asserts/logo.jpg" alt="crest logo">
+                    </div>
+                    <span class="text-2xl font-display font-bold text-white tracking-tight">Crest</span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#problem" class="text-sm text-slate-300 hover:text-white transition magnetic-btn">Problem</a>
+                    <a href="#solution" class="text-sm text-slate-300 hover:text-white transition magnetic-btn">Solution</a>
+                    <a href="#videos" class="text-sm text-slate-300 hover:text-white transition magnetic-btn">Videos</a>
+                    <a href="#gallery" class="text-sm text-slate-300 hover:text-white transition magnetic-btn">Gallery</a>
+                    <a href="#services" class="text-sm text-slate-300 hover:text-white transition magnetic-btn">Services</a>
+                    <a href="#portfolio" class="text-sm text-slate-300 hover:text-white transition magnetic-btn">Portfolio</a>
+                    <a href="#pricing" class="text-sm text-slate-300 hover:text-white transition magnetic-btn">Pricing</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <a href="https://wa.me/+16135185301?text=Hello%20Crest%2C%20I%20am%20interested%20in%20starting%20my%20Shopify%20store%20and%20would%20like%20to%20book%20a%20free%20consultation." 
+                       target="_blank" rel="noopener"
+                       onclick="fbq('track', 'Contact');"
+                       class="hidden md:flex items-center space-x-2 text-crest-400 hover:text-crest-300 transition magnetic-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                        <span class="text-sm font-medium">WhatsApp</span>
+                    </a>
+                    <button onclick="scrollToSection('contact')" 
+                            class="bg-white text-slate-900 px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-crest-50 transition magnetic-btn shadow-lg shadow-white/10">
+                        Book Free Consultation
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center gradient-bg pt-32 pb-20 overflow-hidden">
+        <div class="floating-shape w-96 h-96 bg-crest-500/30 top-20 -left-48"></div>
+        <div class="floating-shape w-96 h-96 bg-purple-500/30 bottom-20 -right-48" style="animation-delay: -4s;"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="space-y-8 scroll-reveal">
+                    <div class="inline-flex items-center space-x-2 glass-panel px-4 py-2 rounded-full">
+                        <span class="flex h-2 w-2 rounded-full bg-crest-400 animate-pulse"></span>
+                        <span class="text-sm text-slate-300">Trusted by 200+ Entrepreneurs Worldwide</span>
+                    </div>
+                    
+                    <h1 class="text-5xl md:text-6xl lg:text-7xl font-display font-bold leading-[0.95] tracking-tight">
+                        Launch Your Online Store <span class="text-gradient">Without Technical Stress</span>
+                    </h1>
+                    
+                    <p class="text-xl text-slate-400 max-w-lg leading-relaxed">
+                        We help entrepreneurs and businesses build professional Shopify stores ready to start selling online.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <button onclick="scrollToSection('contact'); fbq('track', 'Lead');" 
+                                class="group relative px-8 py-4 bg-white text-slate-900 rounded-full font-semibold overflow-hidden magnetic-btn shadow-2xl shadow-white/20">
+                            <span class="relative z-10 flex items-center space-x-2">
+                                <span>Book Free Consultation</span>
+                                <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                            </span>
+                            <div class="absolute inset-0 bg-crest-400 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></div>
+                        </button>
+                        
+                        <a href="https://wa.me/+16135185301?text=Hello%20Crest%2C%20I%20am%20interested%20in%20starting%20my%20Shopify%20store%20and%20would%20like%20to%20book%20a%20free%20consultation." 
+                           target="_blank" rel="noopener"
+                           onclick="fbq('track', 'Contact');"
+                           class="px-8 py-4 glass-panel text-white rounded-full font-semibold hover:bg-white/10 transition magnetic-btn flex items-center space-x-2 border border-crest-500/30">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-crest-400"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                            <span>Chat on WhatsApp</span>
+                        </a>
+                    </div>
+                    
+                    <div class="flex items-center space-x-6 pt-4 text-sm text-slate-500">
+                        <div class="flex items-center">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-crest-400 mr-2"></i>
+                            No Tech Skills Needed
+                        </div>
+                        <div class="flex items-center">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-crest-400 mr-2"></i>
+                            3-5 Day Delivery
+                        </div>
+                        <div class="flex items-center">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-crest-400 mr-2"></i>
+                            24/7 Support
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Hero Visual - Interactive Store Mockup -->
+                <div class="relative scroll-reveal">
+                    <div class="glass-card rounded-2xl p-4 shadow-2xl tilt-card" id="heroMockup">
+                        <div class="bg-slate-900 rounded-xl overflow-hidden">
+                            <div class="flex items-center justify-between px-4 py-3 border-b border-slate-800">
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                    <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                    <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                                </div>
+                                <div class="flex-1 mx-4">
+                                    <div class="bg-slate-800 rounded-full px-4 py-1.5 text-xs text-slate-400 text-center">
+                                        yourstore.myshopify.com
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="p-4 space-y-4">
+                                <div class="h-40 bg-gradient-to-br from-crest-900/50 to-purple-900/50 rounded-lg flex items-center justify-center relative overflow-hidden">
+                                    <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400')] bg-cover bg-center opacity-40"></div>
+                                    <div class="relative z-10 text-center">
+                                        <p class="text-white font-bold text-lg">Your Brand Here</p>
+                                        <p class="text-crest-400 text-sm">Professional Store</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="grid grid-cols-3 gap-3">
+                                    <div class="aspect-square bg-slate-800 rounded-lg relative overflow-hidden group">
+                                        <div class="absolute inset-0 bg-slate-700 group-hover:bg-crest-900/30 transition-colors"></div>
+                                        <div class="absolute inset-0 flex items-center justify-center">
+                                            <i data-lucide="package" class="w-8 h-8 text-slate-600 group-hover:text-crest-400 transition-colors"></i>
+                                        </div>
+                                    </div>
+                                    <div class="aspect-square bg-slate-800 rounded-lg relative overflow-hidden group">
+                                        <div class="absolute inset-0 bg-slate-700 group-hover:bg-purple-900/30 transition-colors"></div>
+                                        <div class="absolute inset-0 flex items-center justify-center">
+                                            <i data-lucide="shopping-cart" class="w-8 h-8 text-slate-600 group-hover:text-purple-400 transition-colors"></i>
+                                        </div>
+                                    </div>
+                                    <div class="aspect-square bg-slate-800 rounded-lg relative overflow-hidden group">
+                                        <div class="absolute inset-0 bg-slate-700 group-hover:bg-pink-900/30 transition-colors"></div>
+                                        <div class="absolute inset-0 flex items-center justify-center">
+                                            <i data-lucide="credit-card" class="w-8 h-8 text-slate-600 group-hover:text-pink-400 transition-colors"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Floating Stats -->
+                    <div class="absolute -bottom-6 -left-6 glass-card px-4 py-3 rounded-xl animate-float">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-green-500/20 rounded-full flex items-center justify-center">
+                                <i data-lucide="trending-up" class="w-5 h-5 text-green-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400">Monthly Revenue</p>
+                                <p class="text-lg font-bold text-white">$24,592</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="absolute -top-6 -right-6 glass-card px-4 py-3 rounded-xl animate-float" style="animation-delay: -3s;">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-crest-500/20 rounded-full flex items-center justify-center">
+                                <i data-lucide="users" class="w-5 h-5 text-crest-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400">Daily Visitors</p>
+                                <p class="text-lg font-bold text-white">1,247</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section id="problem" class="py-32 relative">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-4xl md:text-5xl font-display font-bold mb-6 scroll-reveal">
+                Starting an Online Store Can Be <span class="text-red-400">Confusing</span>
+            </h2>
+            <p class="text-xl text-slate-400 mb-16 max-w-2xl mx-auto scroll-reveal">
+                Many entrepreneurs want to start an online business but get stuck because they don't know how to build a professional store, set up payments, or design a website that actually sells.
+            </p>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="glass-panel rounded-2xl p-6 flex items-start space-x-4 scroll-reveal tilt-card">
+                    <div class="w-12 h-12 bg-red-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <i data-lucide="help-circle" class="w-6 h-6 text-red-400"></i>
+                    </div>
+                    <div class="text-left">
+                        <h3 class="text-lg font-semibold text-white mb-2">Choosing the Right Platform</h3>
+                        <p class="text-slate-400 text-sm">Overwhelmed by hundreds of options, plugins, and conflicting advice online.</p>
+                    </div>
+                </div>
+                
+                <div class="glass-panel rounded-2xl p-6 flex items-start space-x-4 scroll-reveal tilt-card" style="transition-delay: 100ms;">
+                    <div class="w-12 h-12 bg-orange-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <i data-lucide="palette" class="w-6 h-6 text-orange-400"></i>
+                    </div>
+                    <div class="text-left">
+                        <h3 class="text-lg font-semibold text-white mb-2">Designing Professionally</h3>
+                        <p class="text-slate-400 text-sm">Templates look generic. Custom design requires skills you don't have.</p>
+                    </div>
+                </div>
+                
+                <div class="glass-panel rounded-2xl p-6 flex items-start space-x-4 scroll-reveal tilt-card" style="transition-delay: 200ms;">
+                    <div class="w-12 h-12 bg-yellow-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <i data-lucide="credit-card" class="w-6 h-6 text-yellow-400"></i>
+                    </div>
+                    <div class="text-left">
+                        <h3 class="text-lg font-semibold text-white mb-2">Setting Up Payments</h3>
+                        <p class="text-slate-400 text-sm">Confusing gateways, security concerns, and compliance requirements.</p>
+                    </div>
+                </div>
+                
+                <div class="glass-panel rounded-2xl p-6 flex items-start space-x-4 scroll-reveal tilt-card" style="transition-delay: 300ms;">
+                    <div class="w-12 h-12 bg-purple-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <i data-lucide="upload" class="w-6 h-6 text-purple-400"></i>
+                    </div>
+                    <div class="text-left">
+                        <h3 class="text-lg font-semibold text-white mb-2">Uploading Products</h3>
+                        <p class="text-slate-400 text-sm">SEO, images, descriptions, variants — hours of tedious work.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section id="solution" class="py-32 relative bg-slate-900/50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="space-y-8 scroll-reveal">
+                    <h2 class="text-4xl md:text-5xl font-display font-bold leading-tight">
+                        We Build Your Store So You Can <span class="text-gradient">Focus on Your Business</span>
+                    </h2>
+                    <p class="text-xl text-slate-400 leading-relaxed">
+                        Our team helps entrepreneurs launch fully functional Shopify stores that are ready to sell. From store design to product setup and payment integration, we handle the technical work for you.
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-4 p-4 glass-panel rounded-xl">
+                            <div class="w-10 h-10 bg-crest-500/20 rounded-lg flex items-center justify-center">
+                                <i data-lucide="check" class="w-5 h-5 text-crest-400"></i>
+                            </div>
+                            <span class="text-white font-medium">Professional store design</span>
+                        </div>
+                        <div class="flex items-center space-x-4 p-4 glass-panel rounded-xl">
+                            <div class="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center">
+                                <i data-lucide="check" class="w-5 h-5 text-purple-400"></i>
+                            </div>
+                            <span class="text-white font-medium">Mobile-optimized layout</span>
+                        </div>
+                        <div class="flex items-center space-x-4 p-4 glass-panel rounded-xl">
+                            <div class="w-10 h-10 bg-pink-500/20 rounded-lg flex items-center justify-center">
+                                <i data-lucide="check" class="w-5 h-5 text-pink-400"></i>
+                            </div>
+                            <span class="text-white font-medium">Payment gateway integration</span>
+                        </div>
+                        <div class="flex items-center space-x-4 p-4 glass-panel rounded-xl">
+                            <div class="w-10 h-10 bg-yellow-500/20 rounded-lg flex items-center justify-center">
+                                <i data-lucide="check" class="w-5 h-5 text-yellow-400"></i>
+                            </div>
+                            <span class="text-white font-medium">Product setup and optimization</span>
+                        </div>
+                        <div class="flex items-center space-x-4 p-4 glass-panel rounded-xl">
+                            <div class="w-10 h-10 bg-green-500/20 rounded-lg flex items-center justify-center">
+                                <i data-lucide="check" class="w-5 h-5 text-green-400"></i>
+                            </div>
+                            <span class="text-white font-medium">Store ready to start selling</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative scroll-reveal">
+                    <div class="glass-card rounded-2xl p-6">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-4 bg-slate-800/50 rounded-lg">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-crest-500/20 rounded-lg flex items-center justify-center">
+                                        <i data-lucide="store" class="w-5 h-5 text-crest-400"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-white font-medium">Store Setup</p>
+                                        <p class="text-slate-500 text-sm">Complete build</p>
+                                    </div>
+                                </div>
+                                <i data-lucide="check-circle" class="w-6 h-6 text-crest-400"></i>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-4 bg-slate-800/50 rounded-lg">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center">
+                                        <i data-lucide="palette" class="w-5 h-5 text-purple-400"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-white font-medium">Design & Brand</p>
+                                        <p class="text-slate-500 text-sm">Custom theme</p>
+                                    </div>
+                                </div>
+                                <i data-lucide="check-circle" class="w-6 h-6 text-purple-400"></i>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-4 bg-slate-800/50 rounded-lg">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-pink-500/20 rounded-lg flex items-center justify-center">
+                                        <i data-lucide="package" class="w-5 h-5 text-pink-400"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-white font-medium">Products</p>
+                                        <p class="text-slate-500 text-sm">Upload & optimize</p>
+                                    </div>
+                                </div>
+                                <i data-lucide="check-circle" class="w-6 h-6 text-pink-400"></i>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-4 bg-slate-800/50 rounded-lg">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-yellow-500/20 rounded-lg flex items-center justify-center">
+                                        <i data-lucide="credit-card" class="w-5 h-5 text-yellow-400"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-white font-medium">Payments</p>
+                                        <p class="text-slate-500 text-sm">Secure checkout</p>
+                                    </div>
+                                </div>
+                                <i data-lucide="check-circle" class="w-6 h-6 text-yellow-400"></i>
+                            </div>
+                            
+                            <div class="p-4 bg-gradient-to-r from-crest-500/20 to-purple-500/20 rounded-lg border border-crest-500/30">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-10 h-10 bg-crest-500 rounded-lg flex items-center justify-center animate-pulse">
+                                            <i data-lucide="rocket" class="w-5 h-5 text-white"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-white font-bold">Ready to Launch</p>
+                                            <p class="text-crest-400 text-sm">3-5 days delivery</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-crest-400 font-bold">100%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIDEO GALLERY SECTION - NEW -->
+    <section id="videos" class="py-32 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl md:text-5xl font-display font-bold mb-4">Watch Our <span class="text-gradient">Story</span></h2>
+                <p class="text-slate-400 text-lg max-w-2xl mx-auto">Explore our video collection showcasing our process, client success stories, and behind-the-scenes looks at how we build successful Shopify stores.</p>
+            </div>
+
+            <!-- Featured Video -->
+            <div class="mb-12 scroll-reveal">
+                <div class="video-container glass-card aspect-video relative group" id="featuredVideo">
+                    <video
+                        id="mainVideo"
+                        class="w-full h-full object-cover"
+                        poster="./asserts/vdo1.mp4"
+                        preload="metadata">
+                        <source src="./asserts/vdo1.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent opacity-60"></div>
+                    
+                    <div class="absolute bottom-0 left-0 right-0 p-8">
+                        <div class="flex items-end justify-between">
+                            <div>
+                                <span class="inline-block px-3 py-1 bg-crest-500/20 text-crest-400 text-sm rounded-full mb-3 border border-crest-500/30">Featured</span>
+                                <h3 class="text-2xl font-display font-bold text-white mb-2">The Crest Method</h3>
+                                <p class="text-slate-300 max-w-md">Inside look at how we transform ideas into revenue-generating stores.</p>
+                            </div>
+                            <div class="glass-panel px-4 py-2 rounded-full flex items-center space-x-2">
+                                <i data-lucide="clock" class="w-4 h-4 text-slate-400"></i>
+                                <span class="text-sm text-slate-300">12:34</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="play-button" onclick="playFeaturedVideo()">
+                        <i data-lucide="play" class="w-8 h-8 text-slate-900 ml-1"></i>
+                    </div>
+                    
+                    <div class="absolute bottom-4 left-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div class="flex items-center justify-between text-white text-sm">
+                            <div class="flex items-center space-x-4">
+                                <button onclick="toggleFeaturedPlay()" class="hover:text-crest-400 transition">
+                                    <i data-lucide="play" class="w-5 h-5" id="featuredPlayIcon"></i>
+                                </button>
+                                <span id="featuredTime">0:00 / 12:34</span>
+                            </div>
+                            <button onclick="toggleFeaturedMute()" class="hover:text-crest-400 transition">
+                                <i data-lucide="volume-2" class="w-5 h-5" id="featuredVolumeIcon"></i>
+                            </button>
+                        </div>
+                        <div class="mt-2 h-1 bg-white/20 rounded-full cursor-pointer" onclick="seekFeatured(event)">
+                            <div class="h-full bg-crest-400 rounded-full w-0 transition-all duration-100" id="featuredProgress"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video Grid - Add your videos here -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Video 1 -->
+                <div class="video-thumbnail aspect-video glass-card scroll-reveal" onclick="openVideoModal(0)">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600" alt="Video 1">
+                    <div class="play-icon-small">
+                        <i data-lucide="play" class="w-6 h-6 text-slate-900 ml-1"></i>
+                    </div>
+                    <div class="video-overlay">
+                        <span class="text-crest-400 text-xs font-medium mb-1">Case Study</span>
+                        <h3 class="text-white font-bold text-lg">From Zero to $50K</h3>
+                        <p class="text-slate-300 text-sm mt-1">How we scaled a fashion brand</p>
+                        <div class="flex items-center mt-3 text-xs text-slate-400">
+                            <i data-lucide="clock" class="w-3 h-3 mr-1"></i>
+                            <span>8:45</span>
+                            <span class="mx-2">•</span>
+                            <i data-lucide="eye" class="w-3 h-3 mr-1"></i>
+                            <span>2.4K views</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video 2 -->
+                <div class="video-thumbnail aspect-video glass-card scroll-reveal" style="transition-delay: 100ms;" onclick="openVideoModal(1)">
+                    <img src="./asserts/image1.jpg" alt="Video 2">
+                    <div class="play-icon-small">
+                        <i data-lucide="play" class="w-6 h-6 text-slate-900 ml-1"></i>
+                    </div>
+                    <div class="video-overlay">
+                        <span class="text-purple-400 text-xs font-medium mb-1">Tutorial</span>
+                        <h3 class="text-white font-bold text-lg">Design Process</h3>
+                        <p class="text-slate-300 text-sm mt-1">Behind our creative workflow</p>
+                        <div class="flex items-center mt-3 text-xs text-slate-400">
+                            <i data-lucide="clock" class="w-3 h-3 mr-1"></i>
+                            <span>5:20</span>
+                            <span class="mx-2">•</span>
+                            <i data-lucide="eye" class="w-3 h-3 mr-1"></i>
+                            <span>1.8K views</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video 3 -->
+                <div class="video-thumbnail aspect-video glass-card scroll-reveal" style="transition-delay: 200ms;" onclick="openVideoModal(2)">
+                    <img src="./asserts/image2.jpg" alt="Video 3">
+                    <div class="play-icon-small">
+                        <i data-lucide="play" class="w-6 h-6 text-slate-900 ml-1"></i>
+                    </div>
+                    <div class="video-overlay">
+                        <span class="text-pink-400 text-xs font-medium mb-1">Testimonial</span>
+                        <h3 class="text-white font-bold text-lg">Client Interview</h3>
+                        <p class="text-slate-300 text-sm mt-1">Sarah's success story</p>
+                        <div class="flex items-center mt-3 text-xs text-slate-400">
+                            <i data-lucide="clock" class="w-3 h-3 mr-1"></i>
+                            <span>4:15</span>
+                            <span class="mx-2">•</span>
+                            <i data-lucide="eye" class="w-3 h-3 mr-1"></i>
+                            <span>3.1K views</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video 4 -->
+                <div class="video-thumbnail aspect-video glass-card scroll-reveal" onclick="openVideoModal(3)">
+                    <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600" alt="Video 4">
+                    <div class="play-icon-small">
+                        <i data-lucide="play" class="w-6 h-6 text-slate-900 ml-1"></i>
+                    </div>
+                    <div class="video-overlay">
+                        <span class="text-yellow-400 text-xs font-medium mb-1">Tips</span>
+                        <h3 class="text-white font-bold text-lg">SEO Mastery</h3>
+                        <p class="text-slate-300 text-sm mt-1">Ranking your store on Google</p>
+                        <div class="flex items-center mt-3 text-xs text-slate-400">
+                            <i data-lucide="clock" class="w-3 h-3 mr-1"></i>
+                            <span>10:30</span>
+                            <span class="mx-2">•</span>
+                            <i data-lucide="eye" class="w-3 h-3 mr-1"></i>
+                            <span>5.2K views</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video 5 -->
+                <div class="video-thumbnail aspect-video glass-card scroll-reveal" style="transition-delay: 100ms;" onclick="openVideoModal(4)">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600" alt="Video 5">
+                    <div class="play-icon-small">
+                        <i data-lucide="play" class="w-6 h-6 text-slate-900 ml-1"></i>
+                    </div>
+                    <div class="video-overlay">
+                        <span class="text-green-400 text-xs font-medium mb-1">Strategy</span>
+                        <h3 class="text-white font-bold text-lg">Product Research</h3>
+                        <p class="text-slate-300 text-sm mt-1">Finding winning products</p>
+                        <div class="flex items-center mt-3 text-xs text-slate-400">
+                            <i data-lucide="clock" class="w-3 h-3 mr-1"></i>
+                            <span>15:00</span>
+                            <span class="mx-2">•</span>
+                            <i data-lucide="eye" class="w-3 h-3 mr-1"></i>
+                            <span>4.7K views</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video 6 -->
+                <div class="video-thumbnail aspect-video glass-card scroll-reveal" style="transition-delay: 200ms;" onclick="openVideoModal(5)">
+                    <img src="https://images.unsplash.com/photo-1560343090-f0409e92791a?w=600" alt="Video 6">
+                    <div class="play-icon-small">
+                        <i data-lucide="play" class="w-6 h-6 text-slate-900 ml-1"></i>
+                    </div>
+                    <div class="video-overlay">
+                        <span class="text-crest-400 text-xs font-medium mb-1">Setup</span>
+                        <h3 class="text-white font-bold text-lg">Payment Gateways</h3>
+                        <p class="text-slate-300 text-sm mt-1">Configuring secure checkout</p>
+                        <div class="flex items-center mt-3 text-xs text-slate-400">
+                            <i data-lucide="clock" class="w-3 h-3 mr-1"></i>
+                            <span>6:45</span>
+                            <span class="mx-2">•</span>
+                            <i data-lucide="eye" class="w-3 h-3 mr-1"></i>
+                            <span>2.9K views</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Load More Videos Button -->
+            <div class="text-center mt-12 scroll-reveal">
+                <button onclick="loadMoreVideos()" class="px-8 py-3 glass-panel text-white rounded-full font-semibold hover:bg-white/10 transition magnetic-btn border border-crest-500/30 inline-flex items-center space-x-2">
+                    <i data-lucide="plus" class="w-5 h-5 text-crest-400"></i>
+                    <span>Load More Videos</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PICTURE GALLERY SECTION - NEW -->
+    <section id="gallery" class="py-32 relative bg-slate-900/30">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl md:text-5xl font-display font-bold mb-4">Our <span class="text-gradient">Gallery</span></h2>
+                <p class="text-slate-400 text-lg max-w-2xl mx-auto">Explore our portfolio of successful Shopify stores, design concepts, and behind-the-scenes moments from our creative process.</p>
+            </div>
+
+            <!-- Gallery Grid - Masonry Layout -->
+            <div class="masonry-grid">
+                <!-- Picture 1 - Tall -->
+                <div class="gallery-item tall scroll-reveal" onclick="openLightbox(0)">
+                    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600" alt="Gallery 1">
+                    <div class="gallery-caption">
+                        <span class="text-crest-400 text-xs font-medium">Fashion Store</span>
+                        <h3 class="text-white font-bold text-lg mt-1">Luxe Boutique</h3>
+                        <p class="text-slate-300 text-sm">Complete brand redesign</p>
+                    </div>
+                </div>
+
+                <!-- Picture 2 -->
+                <div class="gallery-item scroll-reveal" style="transition-delay: 100ms;" onclick="openLightbox(1)">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600" alt="Gallery 2">
+                    <div class="gallery-caption">
+                        <span class="text-purple-400 text-xs font-medium">Electronics</span>
+                        <h3 class="text-white font-bold text-lg mt-1">TechHub Pro</h3>
+                        <p class="text-slate-300 text-sm">Modern tech aesthetic</p>
+                    </div>
+                </div>
+
+                <!-- Picture 3 - Wide -->
+                <div class="gallery-item wide scroll-reveal" style="transition-delay: 200ms;" onclick="openLightbox(2)">
+                    <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800" alt="Gallery 3">
+                    <div class="gallery-caption">
+                        <span class="text-pink-400 text-xs font-medium">Home & Living</span>
+                        <h3 class="text-white font-bold text-lg mt-1">Comfort Living</h3>
+                        <p class="text-slate-300 text-sm">Cozy home decor collection</p>
+                    </div>
+                </div>
+
+                <!-- Picture 4 -->
+                <div class="gallery-item scroll-reveal" onclick="openLightbox(3)">
+                    <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600" alt="Gallery 4">
+                    <div class="gallery-caption">
+                        <span class="text-yellow-400 text-xs font-medium">Beauty</span>
+                        <h3 class="text-white font-bold text-lg mt-1">Glow Beauty</h3>
+                        <p class="text-slate-300 text-sm">Skincare brand launch</p>
+                    </div>
+                </div>
+
+                <!-- Picture 5 - Tall -->
+                <div class="gallery-item tall scroll-reveal" style="transition-delay: 100ms;" onclick="openLightbox(4)">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600" alt="Gallery 5">
+                    <div class="gallery-caption">
+                        <span class="text-green-400 text-xs font-medium">Sports</span>
+                        <h3 class="text-white font-bold text-lg mt-1">ActiveLife</h3>
+                        <p class="text-slate-300 text-sm">Fitness equipment store</p>
+                    </div>
+                </div>
+
+                <!-- Picture 6 -->
+                <div class="gallery-item scroll-reveal" style="transition-delay: 200ms;" onclick="openLightbox(5)">
+                    <img src="https://images.unsplash.com/photo-1560343090-f0409e92791a?w=600" alt="Gallery 6">
+                    <div class="gallery-caption">
+                        <span class="text-crest-400 text-xs font-medium">Jewelry</span>
+                        <h3 class="text-white font-bold text-lg mt-1">Elegant Gems</h3>
+                        <p class="text-slate-300 text-sm">Luxury jewelry showcase</p>
+                    </div>
+                </div>
+
+                <!-- Picture 7 -->
+                <div class="gallery-item scroll-reveal" onclick="openLightbox(6)">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600" alt="Gallery 7">
+                    <div class="gallery-caption">
+                        <span class="text-purple-400 text-xs font-medium">Food</span>
+                        <h3 class="text-white font-bold text-lg mt-1">Gourmet Delights</h3>
+                        <p class="text-slate-300 text-sm">Artisan food marketplace</p>
+                    </div>
+                </div>
+
+                <!-- Picture 8 - Wide -->
+                <div class="gallery-item wide scroll-reveal" style="transition-delay: 100ms;" onclick="openLightbox(7)">
+                    <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=800" alt="Gallery 8">
+                    <div class="gallery-caption">
+                        <span class="text-pink-400 text-xs font-medium">Workspace</span>
+                        <h3 class="text-white font-bold text-lg mt-1">Our Office</h3>
+                        <p class="text-slate-300 text-sm">Where the magic happens</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Load More Pictures Button -->
+            <div class="text-center mt-12 scroll-reveal">
+                <button onclick="loadMorePictures()" class="px-8 py-3 glass-panel text-white rounded-full font-semibold hover:bg-white/10 transition magnetic-btn border border-crest-500/30 inline-flex items-center space-x-2">
+                    <i data-lucide="grid-3x3" class="w-5 h-5 text-crest-400"></i>
+                    <span>View More Pictures</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-32 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl md:text-5xl font-display font-bold mb-4">Our <span class="text-gradient">Services</span></h2>
+                <p class="text-slate-400 text-lg">Everything you need to launch and scale</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="glass-card rounded-2xl p-6 hover:scale-105 transition-transform duration-300 scroll-reveal">
+                    <div class="w-14 h-14 bg-crest-500/20 rounded-xl flex items-center justify-center mb-4">
+                        <i data-lucide="store" class="w-7 h-7 text-crest-400"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white mb-2">Shopify Store Setup</h3>
+                    <p class="text-slate-400 text-sm">Complete store build from scratch, ready for launch.</p>
+                </div>
+                
+                <div class="glass-card rounded-2xl p-6 hover:scale-105 transition-transform duration-300 scroll-reveal" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 bg-purple-500/20 rounded-xl flex items-center justify-center mb-4">
+                        <i data-lucide="palette" class="w-7 h-7 text-purple-400"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white mb-2">Design & Customization</h3>
+                    <p class="text-slate-400 text-sm">Professional design that reflects your brand identity.</p>
+                </div>
+                
+                <div class="glass-card rounded-2xl p-6 hover:scale-105 transition-transform duration-300 scroll-reveal" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 bg-pink-500/20 rounded-xl flex items-center justify-center mb-4">
+                        <i data-lucide="package" class="w-7 h-7 text-pink-400"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white mb-2">Product Upload</h3>
+                    <p class="text-slate-400 text-sm">Organized products with SEO optimization.</p>
+                </div>
+                
+                <div class="glass-card rounded-2xl p-6 hover:scale-105 transition-transform duration-300 scroll-reveal" style="transition-delay: 300ms;">
+                    <div class="w-14 h-14 bg-yellow-500/20 rounded-xl flex items-center justify-center mb-4">
+                        <i data-lucide="credit-card" class="w-7 h-7 text-yellow-400"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white mb-2">Payment Integration</h3>
+                    <p class="text-slate-400 text-sm">Secure payment systems for easy checkout.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-32 relative bg-slate-900/30">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl md:text-5xl font-display font-bold mb-4">Stores We Have <span class="text-gradient">Built</span></h2>
+                <p class="text-slate-400 text-lg">Real results for real entrepreneurs</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="group relative aspect-[4/3] rounded-2xl overflow-hidden cursor-pointer scroll-reveal">
+                    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600" alt="Fashion Store" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                        <p class="text-crest-400 text-sm font-medium mb-1">Fashion & Apparel</p>
+                        <h3 class="text-xl font-bold text-white">Luxe Fashion</h3>
+                        <p class="text-slate-300 text-sm">United Kingdom</p>
+                    </div>
+                </div>
+                
+                <div class="group relative aspect-[4/3] rounded-2xl overflow-hidden cursor-pointer scroll-reveal" style="transition-delay: 100ms;">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600" alt="Electronics Store" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                        <p class="text-purple-400 text-sm font-medium mb-1">Electronics</p>
+                        <h3 class="text-xl font-bold text-white">TechGear Pro</h3>
+                        <p class="text-slate-300 text-sm">United States</p>
+                    </div>
+                </div>
+                
+                <div class="group relative aspect-[4/3] rounded-2xl overflow-hidden cursor-pointer scroll-reveal" style="transition-delay: 200ms;">
+                    <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600" alt="Home Store" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                        <p class="text-pink-400 text-sm font-medium mb-1">Home & Living</p>
+                        <h3 class="text-xl font-bold text-white">HomeComfort</h3>
+                        <p class="text-slate-300 text-sm">Canada</p>
+                    </div>
+                </div>
+                
+                <div class="group relative aspect-[4/3] rounded-2xl overflow-hidden cursor-pointer scroll-reveal">
+                    <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600" alt="Beauty Store" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                        <p class="text-yellow-400 text-sm font-medium mb-1">Beauty & Skincare</p>
+                        <h3 class="text-xl font-bold text-white">Glow Beauty</h3>
+                        <p class="text-slate-300 text-sm">France</p>
+                    </div>
+                </div>
+                
+                <div class="group relative aspect-[4/3] rounded-2xl overflow-hidden cursor-pointer scroll-reveal" style="transition-delay: 100ms;">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600" alt="Sports Store" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                        <p class="text-green-400 text-sm font-medium mb-1">Sports & Fitness</p>
+                        <h3 class="text-xl font-bold text-white">ActiveLife</h3>
+                        <p class="text-slate-300 text-sm">United Kingdom</p>
+                    </div>
+                </div>
+                
+                <div class="group relative aspect-[4/3] rounded-2xl overflow-hidden cursor-pointer scroll-reveal" style="transition-delay: 200ms;">
+                    <img src="https://images.unsplash.com/photo-1560343090-f0409e92791a?w=600" alt="Jewelry Store" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                        <p class="text-crest-400 text-sm font-medium mb-1">Jewelry & Accessories</p>
+                        <h3 class="text-xl font-bold text-white">Elegant Jewels</h3>
+                        <p class="text-slate-300 text-sm">United States</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-32 relative overflow-hidden">
+        <!-- Background decoration -->
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-crest-500/5 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-purple-500/5 rounded-full blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 scroll-reveal">
+                <div class="inline-flex items-center space-x-2 glass-panel px-4 py-2 rounded-full mb-6">
+                    <span class="flex h-2 w-2 rounded-full bg-green-400 animate-pulse"></span>
+                    <span class="text-sm text-slate-300">Real Results from Real Clients</span>
+                </div>
+                <h2 class="text-4xl md:text-5xl font-display font-bold mb-4">Success Stories That <span class="text-gradient">Speak for Themselves</span></h2>
+                <p class="text-slate-400 text-lg max-w-2xl mx-auto">These are actual conversations with entrepreneurs who trusted Crest to build their Shopify stores and started making sales.</p>
+            </div>
+
+            <!-- Featured Testimonial - Daniel Harris -->
+            <div class="mb-8 scroll-reveal">
+                <div class="glass-card rounded-3xl p-8 md:p-12 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-crest-500/10 rounded-full blur-3xl"></div>
+                    <div class="absolute bottom-0 left-0 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl"></div>
+
+                    <div class="relative z-10 grid lg:grid-cols-5 gap-8 items-start">
+                        <div class="lg:col-span-2 space-y-4">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-16 h-16 bg-gradient-to-br from-crest-400 to-purple-500 rounded-2xl flex items-center justify-center shadow-lg shadow-crest-500/20">
+                                    <span class="text-white font-bold text-xl">DH</span>
+                                </div>
+                                <div>
+                                    <p class="text-white font-bold text-xl">Daniel Harris</p>
+                                    <div class="flex items-center space-x-2 mt-1">
+                                        <span class="text-lg">🇬🇧</span>
+                                        <span class="text-crest-400 text-sm font-medium">United Kingdom</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="inline-flex items-center space-x-1 px-3 py-1.5 bg-green-500/20 text-green-400 text-sm rounded-full border border-green-500/30">
+                                    <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                                    <span>First Order Received</span>
+                                </span>
+                                <span class="inline-flex items-center space-x-1 px-3 py-1.5 bg-crest-500/20 text-crest-400 text-sm rounded-full border border-crest-500/30">
+                                    <i data-lucide="check-circle" class="w-4 h-4"></i>
+                                    <span>Verified Client</span>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-3 space-y-4">
+                            <div class="glass-panel rounded-xl p-6 border-l-4 border-crest-500 relative">
+                                <i data-lucide="quote" class="w-8 h-8 text-crest-500/20 absolute top-4 right-4"></i>
+                                <p class="text-slate-300 text-lg leading-relaxed italic">"I've always wanted to run my own online business but I didn't know where to start. I wasted money before on things that didn't work. But this time feels different. Thank you for guiding me and building this store for me. This means a lot honestly."</p>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-6 text-sm">
+                                    <div class="flex items-center space-x-2">
+                                        <i data-lucide="trending-up" class="w-4 h-4 text-green-400"></i>
+                                        <span class="text-slate-400">First Order Same Day</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <i data-lucide="clock" class="w-4 h-4 text-crest-400"></i>
+                                        <span class="text-slate-400">Store Live in 4 Days</span>
+                                    </div>
+                                </div>
+                                <div class="flex text-yellow-400">
+                                    <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                    <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                    <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                    <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                    <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonial Grid - 2x2 -->
+            <div class="grid md:grid-cols-2 gap-6 mb-8">
+                <!-- Ethan Walker -->
+                <div class="glass-card rounded-2xl p-6 scroll-reveal hover:scale-[1.02] transition-transform duration-300 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-yellow-500/5 rounded-full blur-2xl"></div>
+                    <div class="relative z-10">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-xl flex items-center justify-center">
+                                    <span class="text-white font-bold">EW</span>
+                                </div>
+                                <div>
+                                    <p class="text-white font-semibold">Ethan Walker</p>
+                                    <div class="flex items-center space-x-1">
+                                        <span class="text-sm">🇦🇺</span>
+                                        <span class="text-slate-400 text-sm">Australia</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="inline-flex items-center space-x-1 px-3 py-1 bg-green-500/20 text-green-400 text-xs rounded-full">
+                                <i data-lucide="shopping-bag" class="w-3 h-3"></i>
+                                <span>First Sale</span>
+                            </span>
+                        </div>
+                        <div class="glass-panel rounded-lg p-4 mb-4 border-l-2 border-yellow-400/50">
+                            <p class="text-slate-300 leading-relaxed">"Hey mate, I just made my first sale! I've been trying to get something working online for years, I've failed so many times I almost stopped trying. But this... this feels real. Someone actually bought from my store. I'm honestly grateful. You guys did an amazing job."</p>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex text-yellow-400">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <span class="text-xs text-slate-500">Fashion Store</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Michael Thompson -->
+                <div class="glass-card rounded-2xl p-6 scroll-reveal hover:scale-[1.02] transition-transform duration-300 relative overflow-hidden" style="transition-delay: 100ms;">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-red-500/5 rounded-full blur-2xl"></div>
+                    <div class="relative z-10">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-12 h-12 bg-gradient-to-br from-red-500 to-pink-500 rounded-xl flex items-center justify-center">
+                                    <span class="text-white font-bold">MT</span>
+                                </div>
+                                <div>
+                                    <p class="text-white font-semibold">Michael Thompson</p>
+                                    <div class="flex items-center space-x-1">
+                                        <span class="text-sm">🇨🇦</span>
+                                        <span class="text-slate-400 text-sm">Canada</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="inline-flex items-center space-x-1 px-3 py-1 bg-green-500/20 text-green-400 text-xs rounded-full">
+                                <i data-lucide="shopping-bag" class="w-3 h-3"></i>
+                                <span>First Sale</span>
+                            </span>
+                        </div>
+                        <div class="glass-panel rounded-lg p-4 mb-4 border-l-2 border-red-400/50">
+                            <p class="text-slate-300 leading-relaxed">"Hey, I just got my first sale!! I'm actually emotional right now... I've been struggling financially and trying to find something stable online for a long time. This gives me hope again. I really appreciate what you guys did for me. Thank you for not just building a store but actually helping me believe this can work."</p>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex text-yellow-400">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <span class="text-xs text-slate-500">Electronics Store</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lucas Bernard -->
+                <div class="glass-card rounded-2xl p-6 scroll-reveal hover:scale-[1.02] transition-transform duration-300 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/5 rounded-full blur-2xl"></div>
+                    <div class="relative z-10">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-indigo-500 rounded-xl flex items-center justify-center">
+                                    <span class="text-white font-bold">LB</span>
+                                </div>
+                                <div>
+                                    <p class="text-white font-semibold">Lucas Bernard</p>
+                                    <div class="flex items-center space-x-1">
+                                        <span class="text-sm">🇫🇷</span>
+                                        <span class="text-slate-400 text-sm">France</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="inline-flex items-center space-x-1 px-3 py-1 bg-green-500/20 text-green-400 text-xs rounded-full">
+                                <i data-lucide="package" class="w-3 h-3"></i>
+                                <span>First Order</span>
+                            </span>
+                        </div>
+                        <div class="glass-panel rounded-lg p-4 mb-4 border-l-2 border-blue-400/50">
+                            <p class="text-slate-300 leading-relaxed">"Bonjour... I just got my first order. I've tried many things before but nothing worked for me. I was honestly tired and confused. But now seeing this order come in... it's like everything is finally making sense. Thank you so much for your help and patience with me. I really appreciate it."</p>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex text-yellow-400">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <span class="text-xs text-slate-500">Home & Living</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Jason Miller -->
+                <div class="glass-card rounded-2xl p-6 scroll-reveal hover:scale-[1.02] transition-transform duration-300 relative overflow-hidden" style="transition-delay: 100ms;">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-purple-500/5 rounded-full blur-2xl"></div>
+                    <div class="relative z-10">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center">
+                                    <span class="text-white font-bold">JM</span>
+                                </div>
+                                <div>
+                                    <p class="text-white font-semibold">Jason Miller</p>
+                                    <div class="flex items-center space-x-1">
+                                        <span class="text-sm">🇺🇸</span>
+                                        <span class="text-slate-400 text-sm">United States</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="inline-flex items-center space-x-1 px-3 py-1 bg-green-500/20 text-green-400 text-xs rounded-full">
+                                <i data-lucide="flame" class="w-3 h-3"></i>
+                                <span>First Order</span>
+                            </span>
+                        </div>
+                        <div class="glass-panel rounded-lg p-4 mb-4 border-l-2 border-purple-400/50">
+                            <p class="text-slate-300 leading-relaxed">"Hey bro, I just got my first order!! I'm really happy right now, like seriously... I've been trying to make money online for a long time and nothing worked before. Thank you so much for this, I really appreciate it. This is just the beginning for me."</p>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex text-yellow-400">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <span class="text-xs text-slate-500">Sports & Fitness</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cost Structure Section -->
+            <div class="scroll-reveal">
+                <div class="glass-card rounded-3xl p-8 md:p-12 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-crest-500/10 rounded-full blur-3xl"></div>
+                    <div class="absolute bottom-0 left-0 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl"></div>
+
+                    <div class="relative z-10 max-w-4xl mx-auto">
+                        <div class="text-center mb-10">
+                            <div class="inline-flex items-center space-x-2 px-4 py-2 bg-crest-500/20 rounded-full border border-crest-500/30 mb-4">
+                                <i data-lucide="receipt" class="w-4 h-4 text-crest-400"></i>
+                                <span class="text-crest-400 text-sm font-medium">Transparent Pricing</span>
+                            </div>
+                            <h3 class="text-3xl md:text-4xl font-display font-bold text-white mb-3">No Hidden Fees. <span class="text-gradient">Ever.</span></h3>
+                            <p class="text-slate-400 text-lg max-w-2xl mx-auto">We believe in complete transparency. Here's exactly what you pay for — every service, every dollar. No surprises, no upsells.</p>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-4 mb-8">
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between p-4 glass-panel rounded-xl hover:bg-white/5 transition">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-10 h-10 bg-crest-500/20 rounded-lg flex items-center justify-center">
+                                            <i data-lucide="layout" class="w-5 h-5 text-crest-400"></i>
+                                        </div>
+                                        <span class="text-slate-300">Store Design & Structuring</span>
+                                    </div>
+                                    <span class="text-white font-bold text-lg">$100</span>
+                                </div>
+                                <div class="flex items-center justify-between p-4 glass-panel rounded-xl hover:bg-white/5 transition">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-10 h-10 bg-green-500/20 rounded-lg flex items-center justify-center">
+                                            <i data-lucide="gift" class="w-5 h-5 text-green-400"></i>
+                                        </div>
+                                        <span class="text-slate-300">Product Upload <span class="text-green-400 text-xs font-medium ml-1">FREE</span></span>
+                                    </div>
+                                    <span class="text-green-400 font-bold text-lg">$0</span>
+                                </div>
+                                <div class="flex items-center justify-between p-4 glass-panel rounded-xl hover:bg-white/5 transition">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-10 h-10 bg-green-500/20 rounded-lg flex items-center justify-center">
+                                            <i data-lucide="gift" class="w-5 h-5 text-green-400"></i>
+                                        </div>
+                                        <span class="text-slate-300">Price Margin Settings <span class="text-green-400 text-xs font-medium ml-1">FREE</span></span>
+                                    </div>
+                                    <span class="text-green-400 font-bold text-lg">$0</span>
+                                </div>
+                                <div class="flex items-center justify-between p-4 glass-panel rounded-xl hover:bg-white/5 transition">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-10 h-10 bg-green-500/20 rounded-lg flex items-center justify-center">
+                                            <i data-lucide="gift" class="w-5 h-5 text-green-400"></i>
+                                        </div>
+                                        <span class="text-slate-300">Product Review Upload <span class="text-green-400 text-xs font-medium ml-1">FREE</span></span>
+                                    </div>
+                                    <span class="text-green-400 font-bold text-lg">$0</span>
+                                </div>
+                                <div class="flex items-center justify-between p-4 glass-panel rounded-xl hover:bg-white/5 transition">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center">
+                                            <i data-lucide="pen-tool" class="w-5 h-5 text-purple-400"></i>
+                                        </div>
+                                        <span class="text-slate-300">Logo Design</span>
+                                    </div>
+                                    <span class="text-white font-bold text-lg">$30</span>
+                                </div>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between p-4 glass-panel rounded-xl hover:bg-white/5 transition">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-10 h-10 bg-yellow-500/20 rounded-lg flex items-center justify-center">
+                                            <i data-lucide="truck" class="w-5 h-5 text-yellow-400"></i>
+                                        </div>
+                                        <span class="text-slate-300">Shipping Settings</span>
+                                    </div>
+                                    <span class="text-white font-bold text-lg">$20</span>
+                                </div>
+                                <div class="flex items-center justify-between p-4 glass-panel rounded-xl hover:bg-white/5 transition">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-10 h-10 bg-pink-500/20 rounded-lg flex items-center justify-center">
+                                            <i data-lucide="credit-card" class="w-5 h-5 text-pink-400"></i>
+                                        </div>
+                                        <span class="text-slate-300">Payment Method Settings</span>
+                                    </div>
+                                    <span class="text-white font-bold text-lg">$30</span>
+                                </div>
+                                <div class="flex items-center justify-between p-4 glass-panel rounded-xl hover:bg-white/5 transition">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-10 h-10 bg-blue-500/20 rounded-lg flex items-center justify-center">
+                                            <i data-lucide="package-check" class="w-5 h-5 text-blue-400"></i>
+                                        </div>
+                                        <span class="text-slate-300">Order Fulfillment Settings</span>
+                                    </div>
+                                    <span class="text-white font-bold text-lg">$20</span>
+                                </div>
+                                <div class="flex items-center justify-between p-4 glass-panel rounded-xl hover:bg-white/5 transition">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-10 h-10 bg-orange-500/20 rounded-lg flex items-center justify-center">
+                                            <i data-lucide="palette" class="w-5 h-5 text-orange-400"></i>
+                                        </div>
+                                        <span class="text-slate-300">Store Design Elements</span>
+                                    </div>
+                                    <span class="text-white font-bold text-lg">$50</span>
+                                </div>
+                                <div class="flex items-center justify-between p-4 glass-panel rounded-xl hover:bg-white/5 transition">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-10 h-10 bg-crest-500/20 rounded-lg flex items-center justify-center">
+                                            <i data-lucide="heart-handshake" class="w-5 h-5 text-crest-400"></i>
+                                        </div>
+                                        <span class="text-slate-300">Service Fee</span>
+                                    </div>
+                                    <span class="text-white font-bold text-lg">$50</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 bg-gradient-to-r from-crest-500/20 to-purple-500/20 rounded-2xl border border-crest-500/30">
+                            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-14 h-14 bg-crest-500 rounded-xl flex items-center justify-center shadow-lg shadow-crest-500/30">
+                                        <i data-lucide="calculator" class="w-7 h-7 text-white"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-white font-bold text-xl">Total Investment</p>
+                                        <p class="text-crest-400 text-sm">Complete store ready to start selling</p>
+                                    </div>
+                                </div>
+                                <div class="text-center md:text-right">
+                                    <span class="text-5xl font-display font-bold text-gradient">$300</span>
+                                    <p class="text-slate-400 text-sm mt-1">One-time payment. No recurring fees.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 text-center">
+                            <p class="text-slate-500 text-sm flex items-center justify-center space-x-2">
+                                <i data-lucide="shield-check" class="w-4 h-4 text-crest-400"></i>
+                                <span>Prices shared directly from actual client conversation — what you see is what you pay</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section><!-- Pricing Section -->
+
+    <!-- Trust Section -->
+    <section class="py-16 border-y border-slate-800/50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-8">
+                <p class="text-sm font-semibold text-slate-500 uppercase tracking-wider">Trusted by entrepreneurs worldwide</p>
+            </div>
+            
+            <div class="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-60">
+                <div class="flex items-center space-x-2">
+                    <i data-lucide="shield-check" class="w-8 h-8 text-slate-400"></i>
+                    <span class="font-bold text-slate-400">SSL Secure</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <i data-lucide="credit-card" class="w-8 h-8 text-slate-400"></i>
+                    <span class="font-bold text-slate-400">PCI Compliant</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <i data-lucide="lock" class="w-8 h-8 text-slate-400"></i>
+                    <span class="font-bold text-slate-400">256-bit Encryption</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <i data-lucide="badge-check" class="w-8 h-8 text-slate-400"></i>
+                    <span class="font-bold text-slate-400">Shopify Partner</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-32 relative">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl md:text-5xl font-display font-bold mb-4">Frequently Asked <span class="text-gradient">Questions</span></h2>
+            </div>
+            
+            <div class="space-y-4">
+                <div class="glass-panel rounded-xl overflow-hidden scroll-reveal">
+                    <button class="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-white/5 transition" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-white">What is Shopify?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="hidden px-6 pb-4 text-slate-400 leading-relaxed">
+                        Shopify is an ecommerce platform that allows individuals and businesses to create online stores and sell products over the internet. It handles hosting, security, and payments so you can focus on selling.
+                    </div>
+                </div>
+                
+                <div class="glass-panel rounded-xl overflow-hidden scroll-reveal">
+                    <button class="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-white/5 transition" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-white">Do I need technical knowledge?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="hidden px-6 pb-4 text-slate-400 leading-relaxed">
+                        No. Our team at Crest Shopify Agency handles the technical setup for you so that you can focus on your business. We guide you through every step in plain English.
+                    </div>
+                </div>
+                
+                <div class="glass-panel rounded-xl overflow-hidden scroll-reveal">
+                    <button class="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-white/5 transition" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-white">How long does it take to build?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="hidden px-6 pb-4 text-slate-400 leading-relaxed">
+                        Most stores can be completed within 3-5 days depending on the complexity and number of products involved. We'll give you a specific timeline during your free consultation.
+                    </div>
+                </div>
+                
+                <div class="glass-panel rounded-xl overflow-hidden scroll-reveal">
+                    <button class="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-white/5 transition" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-white">Do you offer consultation before building?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="hidden px-6 pb-4 text-slate-400 leading-relaxed">
+                        Yes. We provide a free consultation where we discuss your business idea and help you understand the best approach for launching your online store.
+                    </div>
+                </div>
+                
+                <div class="glass-panel rounded-xl overflow-hidden scroll-reveal">
+                    <button class="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-white/5 transition" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-white">Will my store work on mobile?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="hidden px-6 pb-4 text-slate-400 leading-relaxed">
+                        Yes. All stores we build are fully optimized for mobile devices since most customers shop using their phones. Mobile optimization is included in every package.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-32 relative bg-slate-900/30">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="glass-card rounded-3xl p-8 md:p-12 relative overflow-hidden scroll-reveal">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-crest-500/10 rounded-full blur-3xl"></div>
+                <div class="absolute bottom-0 left-0 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl"></div>
+                
+                <div class="relative z-10 text-center mb-12">
+                    <h2 class="text-4xl md:text-5xl font-display font-bold mb-4">Get Your <span class="text-gradient">Free Consultation</span></h2>
+                    <p class="text-slate-400 text-lg">We help you understand how to start your online store and what you need to succeed.</p>
+                </div>
+                
+                <form id="contactForm" onsubmit="handleSubmit(event)" class="space-y-6 relative z-10">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <input type="text" name="name" required placeholder="Your Name" 
+                               class="w-full px-4 py-3 bg-slate-800/50 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none input-focus transition">
+                        <input type="email" name="email" required placeholder="Email Address" 
+                               class="w-full px-4 py-3 bg-slate-800/50 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none input-focus transition">
+                    </div>
+                    
+                    <input type="tel" name="whatsapp" required placeholder="WhatsApp Number" 
+                           class="w-full px-4 py-3 bg-slate-800/50 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none input-focus transition">
+                    
+                    <select name="productType" required 
+                            class="w-full px-4 py-3 bg-slate-800/50 border border-slate-700 rounded-xl text-white focus:outline-none input-focus transition">
+                        <option value="" class="bg-slate-800">What type of product do you want to sell?</option>
+                        <option value="fashion" class="bg-slate-800">Fashion & Apparel</option>
+                        <option value="electronics" class="bg-slate-800">Electronics</option>
+                        <option value="home" class="bg-slate-800">Home & Living</option>
+                        <option value="beauty" class="bg-slate-800">Beauty & Skincare</option>
+                        <option value="jewelry" class="bg-slate-800">Jewelry & Accessories</option>
+                        <option value="sports" class="bg-slate-800">Sports & Fitness</option>
+                        <option value="food" class="bg-slate-800">Food & Beverage</option>
+                        <option value="other" class="bg-slate-800">Other</option>
+                    </select>
+                    
+                    <textarea name="message" rows="4" placeholder="Tell us more about your project (optional)" 
+                              class="w-full px-4 py-3 bg-slate-800/50 border border-slate-700 rounded-xl text-white placeholder-slate-500 focus:outline-none input-focus transition"></textarea>
+                    
+                    <button type="submit" 
+                            class="w-full py-4 bg-gradient-to-r from-crest-500 to-purple-500 text-white rounded-xl font-semibold hover:shadow-lg hover:shadow-crest-500/25 transition transform hover:-translate-y-1 magnetic-btn">
+                        Request Free Consultation →
+                    </button>
+                </form>
+                
+                <div id="successState" class="hidden relative z-10 text-center py-12">
+                    <div class="w-20 h-20 bg-crest-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i data-lucide="check" class="w-10 h-10 text-crest-400"></i>
+                    </div>
+                    <h3 class="text-3xl font-display font-bold text-white mb-4">Thank You!</h3>
+                    <p class="text-slate-400 mb-6">We'll contact you within 24 hours to schedule your consultation.</p>
+                    <a href="https://wa.me/+16135185301" target="_blank" 
+                       class="inline-flex items-center space-x-2 text-crest-400 hover:text-crest-300 transition">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                        <span>Or chat with us now on WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Contact Options - WhatsApp & Live Chat -->
+            <div class="mt-8 grid md:grid-cols-2 gap-4 scroll-reveal">
+                <!-- WhatsApp -->
+                <div class="text-center">
+                    <p class="text-slate-400 mb-4">Prefer WhatsApp?</p>
+                    <a href="https://wa.me/+16135185301?text=Hello%20Crest%2C%20I%20am%20interested%20in%20starting%20my%20Shopify%20store%20and%20would%20like%20to%20book%20a%20free%20consultation." 
+                       target="_blank" rel="noopener"
+                       onclick="fbq('track', 'Contact');"
+                       class="inline-flex items-center space-x-3 px-8 py-4 bg-green-500/20 border border-green-500/30 text-green-400 rounded-full font-semibold hover:bg-green-500/30 transition magnetic-btn w-full justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                        <span>Chat on WhatsApp</span>
+                    </a>
+                </div>
+
+                <!-- Tawk.to Live Chat -->
+                <div class="text-center">
+                    <p class="text-slate-400 mb-4">Need instant help?</p>
+                    <button id="tawktoTrigger" onclick="if(typeof Tawk_API!=='undefined'&&Tawk_API.maximize){Tawk_API.maximize();fbq('track','Contact');}else{alert('Chat is loading... Please wait a moment and try again.');}"
+                            class="inline-flex items-center space-x-3 px-8 py-4 bg-crest-500/20 border border-crest-500/30 text-crest-400 rounded-full font-semibold hover:bg-crest-500/30 transition magnetic-btn w-full justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        <span>Live Chat with Us</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section><!-- Final CTA Section -->
+    <section class="py-32 relative">
+        <div class="max-w-4xl mx-auto px-6 text-center scroll-reveal">
+            <h2 class="text-4xl md:text-6xl font-display font-bold mb-6">Ready To Launch Your <span class="text-gradient">Online Store?</span></h2>
+            <p class="text-xl text-slate-400 mb-8">Join 200+ entrepreneurs who trusted Crest to build their Shopify stores.</p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="scrollToSection('contact'); fbq('track', 'Lead');" 
+                        class="px-8 py-4 bg-white text-slate-900 rounded-full font-semibold hover:bg-crest-50 transition shadow-2xl magnetic-btn">
+                    Book Free Consultation
+                </button>
+                
+                <button onclick="if(typeof Tawk_API!=='undefined'&&Tawk_API.maximize){Tawk_API.maximize();fbq('track','Contact');}else{alert('Chat is loading... Please wait a moment and try again.');}"
+                        class="px-8 py-4 glass-panel text-white rounded-full font-semibold hover:bg-white/10 transition magnetic-btn border border-crest-500/30 flex items-center justify-center space-x-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-crest-400"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    <span>Start Live Chat</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-slate-800/50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div class="col-span-2">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-crest-400 to-purple-500 rounded-xl flex items-center justify-center">
+                            <img src="./asserts/logo.jpg" alt="">
+                        </div>
+                        <span class="text-2xl font-display font-bold text-white">Crest Shopify Agency</span>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed max-w-sm mb-4">
+                        We help entrepreneurs launch professional Shopify stores without technical stress. Your e-commerce journey starts here.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="https://wa.me/+16135185301" target="_blank" rel="noopener" class="w-10 h-10 glass-panel rounded-full flex items-center justify-center text-slate-400 hover:text-green-400 hover:border-green-400/30 transition-all duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                        </a>
+                        <a href="https://www.instagram.com/ricsavvy_crest?igsh=Y2drcWY4aTRneWcz" target="_blank" rel="noopener" class="w-10 h-10 glass-panel rounded-full flex items-center justify-center text-slate-400 hover:text-pink-400 hover:border-pink-400/30 transition-all duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                        </a>
+                        <a href="https://www.facebook.com/share/1DygEtWd5Y/" target="_blank" rel="noopener" class="w-10 h-10 glass-panel rounded-full flex items-center justify-center text-slate-400 hover:text-blue-400 hover:border-blue-400/30 transition-all duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Services</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#services" class="text-slate-400 hover:text-crest-400 transition">Store Setup</a></li>
+                        <li><a href="#services" class="text-slate-400 hover:text-crest-400 transition">Design & Branding</a></li>
+                        <li><a href="#services" class="text-slate-400 hover:text-crest-400 transition">Product Upload</a></li>
+                        <li><a href="#services" class="text-slate-400 hover:text-crest-400 transition">Consultation</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Company</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="text-slate-400 hover:text-crest-400 transition">About Us</a></li>
+                        <li><a href="#portfolio" class="text-slate-400 hover:text-crest-400 transition">Portfolio</a></li>
+                        <li><a href="#contact" class="text-slate-400 hover:text-crest-400 transition">Contact</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-crest-400 transition">Privacy Policy</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-crest-400 transition">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-800/50 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-sm text-slate-500">© 2026 Crest Shopify Agency. All rights reserved.</p>
+                <div class="flex items-center space-x-6 mt-4 md:mt-0 text-sm text-slate-500">
+                    <span class="flex items-center"><i data-lucide="mail" class="w-4 h-4 mr-2"></i> hello@crestshopify.agency</span>
+                    <span class="flex items-center"><i data-lucide="map-pin" class="w-4 h-4 mr-2"></i> Serving US, UK, Canada, France</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/+16135185301?text=Hello%20Crest%2C%20I%20am%20interested%20in%20starting%20my%20Shopify%20store%20and%20would%20like%20to%20book%20a%20free%20consultation." 
+       target="_blank" rel="noopener"
+       onclick="fbq('track', 'Contact');"
+       class="fixed glass-card w-14 h-14 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-transform magnetic-btn border border-green-500/30 z-50"
+       style="bottom: 30px; right: 30px;"
+       title="Chat on WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-green-400"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    </a>
+
+
+
+
+    <!-- Notification Toast -->
+    <div id="notification" class="notification-toast glass-card rounded-xl p-4 max-w-xs">
+        <div class="flex items-start space-x-3">
+            <div class="w-10 h-10 bg-green-500/20 rounded-full flex items-center justify-center flex-shrink-0">
+                <i data-lucide="user-plus" class="w-5 h-5 text-green-400"></i>
+            </div>
+            <div>
+                <p class="text-sm text-white font-medium">New consultation booked</p>
+                <p class="text-xs text-slate-400">Someone from <span id="notifCountry">United Kingdom</span> just scheduled</p>
+                <p class="text-xs text-crest-400 mt-1">2 minutes ago</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Modal Lightbox -->
+    <div id="videoModal" class="lightbox">
+        <div class="lightbox-close" onclick="closeVideoModal()">
+            <i data-lucide="x" class="w-6 h-6 text-white"></i>
+        </div>
+        <div class="lightbox-content w-full max-w-5xl">
+            <video id="modalVideo" class="w-full rounded-2xl" controls>
+                <source src="" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="mt-4 text-center">
+                <h3 id="modalVideoTitle" class="text-2xl font-display font-bold text-white mb-2"></h3>
+                <p id="modalVideoDesc" class="text-slate-400"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Lightbox -->
+    <div id="imageLightbox" class="lightbox">
+        <div class="lightbox-close" onclick="closeLightbox()">
+            <i data-lucide="x" class="w-6 h-6 text-white"></i>
+        </div>
+        <div class="lightbox-nav lightbox-prev" onclick="navigateLightbox(-1)">
+            <i data-lucide="chevron-left" class="w-8 h-8 text-white"></i>
+        </div>
+        <div class="lightbox-nav lightbox-next" onclick="navigateLightbox(1)">
+            <i data-lucide="chevron-right" class="w-8 h-8 text-white"></i>
+        </div>
+        <div class="lightbox-content">
+            <img id="lightboxImage" src="" alt="Gallery Image" class="rounded-2xl shadow-2xl">
+            <div class="mt-4 text-center">
+                <h3 id="lightboxTitle" class="text-2xl font-display font-bold text-white mb-2"></h3>
+                <p id="lightboxDesc" class="text-slate-400"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // GSAP ScrollTrigger setup
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Scroll reveal animations
+        const revealElements = document.querySelectorAll('.scroll-reveal');
+        revealElements.forEach((element, index) => {
+            gsap.fromTo(element, 
+                { opacity: 0, y: 30 },
+                {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.8,
+                    ease: "power3.out",
+                    scrollTrigger: {
+                        trigger: element,
+                        start: "top 85%",
+                        toggleActions: "play none none reverse"
+                    },
+                    delay: index % 3 * 0.1
+                }
+            );
+        });
+
+        // 3D Tilt effect for cards
+        const tiltCards = document.querySelectorAll('.tilt-card');
+        tiltCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 20;
+                const rotateY = (centerX - x) / 20;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
+            });
+        });
+
+        // Magnetic button effect
+        const magneticBtns = document.querySelectorAll('.magnetic-btn');
+        magneticBtns.forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                
+                btn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+            });
+            
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = 'translate(0, 0)';
+            });
+        });
+
+        // Progress bar
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+            
+            // Navbar background change
+            const navbar = document.getElementById('navbar');
+            if (winScroll > 100) {
+                navbar.classList.add('bg-slate-900/80', 'backdrop-blur-md');
+            } else {
+                navbar.classList.remove('bg-slate-900/80', 'backdrop-blur-md');
+            }
+        });
+
+        // Featured Video Controls
+        const featuredVideo = document.getElementById('mainVideo');
+        const featuredPlayIcon = document.getElementById('featuredPlayIcon');
+        const featuredVolumeIcon = document.getElementById('featuredVolumeIcon');
+        const featuredProgress = document.getElementById('featuredProgress');
+        const featuredTime = document.getElementById('featuredTime');
+        let isFeaturedPlaying = false;
+
+        function playFeaturedVideo() {
+            featuredVideo.play();
+            isFeaturedPlaying = true;
+            if (featuredPlayIcon) {
+                featuredPlayIcon.setAttribute('data-lucide', 'pause');
+                lucide.createIcons();
+            }
+        }
+
+        function toggleFeaturedPlay() {
+            if (isFeaturedPlaying) {
+                featuredVideo.pause();
+                if (featuredPlayIcon) {
+                    featuredPlayIcon.setAttribute('data-lucide', 'play');
+                    lucide.createIcons();
+                }
+            } else {
+                featuredVideo.play();
+                if (featuredPlayIcon) {
+                    featuredPlayIcon.setAttribute('data-lucide', 'pause');
+                    lucide.createIcons();
+                }
+            }
+            isFeaturedPlaying = !isFeaturedPlaying;
+        }
+
+        function toggleFeaturedMute() {
+            featuredVideo.muted = !featuredVideo.muted;
+            if (featuredVolumeIcon) {
+                featuredVolumeIcon.setAttribute('data-lucide', featuredVideo.muted ? 'volume-x' : 'volume-2');
+                lucide.createIcons();
+            }
+        }
+
+        function seekFeatured(e) {
+            const rect = e.target.getBoundingClientRect();
+            const pos = (e.clientX - rect.left) / rect.width;
+            featuredVideo.currentTime = pos * featuredVideo.duration;
+        }
+
+        if (featuredVideo) {
+            featuredVideo.addEventListener('timeupdate', () => {
+                const progress = (featuredVideo.currentTime / featuredVideo.duration) * 100;
+                if (featuredProgress) featuredProgress.style.width = progress + '%';
+                
+                const current = Math.floor(featuredVideo.currentTime);
+                const minutes = Math.floor(current / 60);
+                const seconds = current % 60;
+                if (featuredTime) featuredTime.textContent = `${minutes}:${seconds.toString().padStart(2, '0')} / 12:34`;
+            });
+
+            featuredVideo.addEventListener('ended', () => {
+                isFeaturedPlaying = false;
+                if (featuredPlayIcon) {
+                    featuredPlayIcon.setAttribute('data-lucide', 'play');
+                    lucide.createIcons();
+                }
+            });
+        }
+
+        // Video Modal Data
+        const videoData = [
+            { title: "From Zero to $50K", desc: "How we scaled a fashion brand in 6 months", src: "video1.mp4" },
+            { title: "Design Process", desc: "Behind the scenes of our creative workflow", src: "video2.mp4" },
+            { title: "Client Interview", desc: "Sarah shares her success story", src: "video3.mp4" },
+            { title: "SEO Mastery", desc: "How to rank your store on Google", src: "video4.mp4" },
+            { title: "Product Research", desc: "Finding winning products for your niche", src: "video5.mp4" },
+            { title: "Payment Gateways", desc: "Configuring secure checkout systems", src: "video6.mp4" }
+        ];
+
+        let currentVideoIndex = 0;
+
+        function openVideoModal(index) {
+            currentVideoIndex = index;
+            const modal = document.getElementById('videoModal');
+            const video = document.getElementById('modalVideo');
+            const title = document.getElementById('modalVideoTitle');
+            const desc = document.getElementById('modalVideoDesc');
+            
+            video.src = videoData[index].src;
+            title.textContent = videoData[index].title;
+            desc.textContent = videoData[index].desc;
+            
+            modal.classList.add('active');
+            video.play();
+            lucide.createIcons();
+        }
+
+        function closeVideoModal() {
+            const modal = document.getElementById('videoModal');
+            const video = document.getElementById('modalVideo');
+            
+            video.pause();
+            video.src = '';
+            modal.classList.remove('active');
+        }
+
+        function loadMoreVideos() {
+            // Add functionality to load more videos dynamically
+            alert('Load more videos functionality - Add your video loading logic here');
+        }
+
+        // Gallery Lightbox Data
+        const galleryData = [
+            { src: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200", title: "Luxe Boutique", desc: "Complete brand redesign for fashion client" },
+            { src: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200", title: "TechHub Pro", desc: "Modern tech aesthetic with dark mode" },
+            { src: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1200", title: "Comfort Living", desc: "Cozy home decor collection showcase" },
+            { src: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=1200", title: "Glow Beauty", desc: "Skincare brand launch with premium feel" },
+            { src: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1200", title: "ActiveLife", desc: "Fitness equipment store with bold colors" },
+            { src: "https://images.unsplash.com/photo-1560343090-f0409e92791a?w=1200", title: "Elegant Gems", desc: "Luxury jewelry showcase with gold accents" },
+            { src: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200", title: "Gourmet Delights", desc: "Artisan food marketplace design" },
+            { src: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=1200", title: "Our Office", desc: "Where the Crest team creates magic" }
+        ];
+
+        let currentImageIndex = 0;
+
+        function openLightbox(index) {
+            currentImageIndex = index;
+            const lightbox = document.getElementById('imageLightbox');
+            const img = document.getElementById('lightboxImage');
+            const title = document.getElementById('lightboxTitle');
+            const desc = document.getElementById('lightboxDesc');
+            
+            img.src = galleryData[index].src;
+            title.textContent = galleryData[index].title;
+            desc.textContent = galleryData[index].desc;
+            
+            lightbox.classList.add('active');
+            lucide.createIcons();
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('imageLightbox');
+            lightbox.classList.remove('active');
+        }
+
+        function navigateLightbox(direction) {
+            currentImageIndex += direction;
+            
+            if (currentImageIndex < 0) {
+                currentImageIndex = galleryData.length - 1;
+            } else if (currentImageIndex >= galleryData.length) {
+                currentImageIndex = 0;
+            }
+            
+            const img = document.getElementById('lightboxImage');
+            const title = document.getElementById('lightboxTitle');
+            const desc = document.getElementById('lightboxDesc');
+            
+            img.src = galleryData[currentImageIndex].src;
+            title.textContent = galleryData[currentImageIndex].title;
+            desc.textContent = galleryData[currentImageIndex].desc;
+        }
+
+        function loadMorePictures() {
+            // Add functionality to load more pictures dynamically
+            alert('Load more pictures functionality - Add your image loading logic here');
+        }
+
+        // Close lightboxes on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeVideoModal();
+                closeLightbox();
+            }
+            if (e.key === 'ArrowLeft') {
+                const lightbox = document.getElementById('imageLightbox');
+                if (lightbox.classList.contains('active')) {
+                    navigateLightbox(-1);
+                }
+            }
+            if (e.key === 'ArrowRight') {
+                const lightbox = document.getElementById('imageLightbox');
+                if (lightbox.classList.contains('active')) {
+                    navigateLightbox(1);
+                }
+            }
+        });
+
+        // FAQ toggle
+        function toggleFaq(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('svg');
+            
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                content.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Form handling with Tawk.to visitor data
+        function handleSubmit(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(e.target);
+            const name = formData.get('name');
+            const email = formData.get('email');
+            const phone = formData.get('whatsapp');
+            
+            // Set Tawk.to visitor attributes
+            if (typeof Tawk_API !== 'undefined' && Tawk_API.setAttributes) {
+                Tawk_API.setAttributes({
+                    name: name,
+                    email: email,
+                    phone: phone,
+                    'Store Type': formData.get('productType')
+                }, function(error) {
+                    if (error) console.log('Tawk.to attributes error:', error);
+                });
+            }
+            
+            // Track conversion
+            fbq('track', 'Lead', {
+                content_name: 'Free Consultation Request',
+                content_category: 'Shopify Services'
+            });
+            
+            // Show success state
+            document.getElementById('contactForm').classList.add('hidden');
+            document.getElementById('successState').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        // Smooth scroll
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Notification system
+        const countries = ['United States', 'United Kingdom', 'Canada', 'France', 'Australia', 'Germany'];
+        
+        function showNotification() {
+            const notif = document.getElementById('notification');
+            const country = countries[Math.floor(Math.random() * countries.length)];
+            document.getElementById('notifCountry').textContent = country;
+            
+            notif.classList.add('show');
+            setTimeout(() => {
+                notif.classList.remove('show');
+            }, 4000);
+        }
+
+        // Show first notification after 5 seconds, then every 25 seconds
+        setTimeout(showNotification, 5000);
+        setInterval(showNotification, 25000);
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
